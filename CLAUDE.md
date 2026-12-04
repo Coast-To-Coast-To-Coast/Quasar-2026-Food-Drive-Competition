@@ -165,7 +165,8 @@ The site should feel like part of **The Pulse**, Quasar's internal SharePoint hu
 ## Still to confirm
 
 - All three links (`donateUrl`, `drawFormUrl`, `photoFormUrl`) are set as of November 2026.
-- What form the raffle prizes take (gift card or otherwise); the site just says "$100 prize" for now.
+- Raffle prizes are gift cards (confirmed December 2026). The first draw ($50) is Monday, December 7.
+- `drawNotice` in the numbers block sets the gold raffle banner at the top of the hero. Update it before each draw, or set it to "" to hide the banner.
 
 ## Planned additions
 

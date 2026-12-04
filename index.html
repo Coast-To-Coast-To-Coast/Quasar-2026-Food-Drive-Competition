@@ -30,6 +30,9 @@ const DRIVE = {
   // Food Banks Canada's meal metric: every $1 provides this many meals
   mealsPerDollar: 2,
 
+  // Raffle banner at the top of the page. Change the text for each draw, or leave it "" to hide it.
+  drawNotice: "First raffle draw: Monday, December 7, for the $50 gift card",
+
   // Links: paste each full link (starting with https://) between the quotes
   donateUrl:    "https://foodbankscanada.akaraisin.com/ui/FBCHolidayGiving2026/p/2c89029455b8478ea77fb97dae695a42",   // the Food Banks Canada donation page
   drawFormUrl:  "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=DKlrQeWIQkecQLlaG8xfOvQGp3bLRi9GiAkp4vFEsktUMjRGQ0hBUlAyU1A3NlpRNjgyWllUNk42WS4u",
@@ -134,6 +137,12 @@ section{padding:4.5rem 0}
 .share-link.done{color:#ffd451;text-decoration:none}
 .hero p.meals-line{display:inline-flex;align-items:center;gap:.5rem;font-size:1.05rem;font-weight:700;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.35rem 1rem;margin:-.5rem 0 1.75rem;max-width:none}
 .meals-line svg{width:1.3em;height:1.3em;flex:none}
+.draw-banner{display:flex;align-items:center;gap:.6rem;width:fit-content;max-width:100%;margin:0 0 1.75rem;padding:.6rem 1.1rem;border-radius:14px;background:var(--gold);color:var(--navy);font-weight:800;font-size:1.05rem;line-height:1.3;text-decoration:none;box-shadow:0 6px 18px rgba(8,22,58,.25)}
+.draw-banner[hidden]{display:none}
+.draw-banner svg{width:1.6em;height:1.6em;flex:none}
+.draw-banner .arrow{transition:transform .2s ease}
+.draw-banner:hover .arrow{transform:translateX(3px)}
+@media (max-width:640px){.draw-banner{font-size:.95rem}}
 
 /* Journey */
 .journey-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:.5rem 2rem}
@@ -482,6 +491,7 @@ h3.sub{font-size:1.35rem;margin:0 0 1rem;color:var(--num)}
     <p class="eyebrow">Giving back together</p>
     <h1>Holiday Food Drive 2026</h1>
     <p><strong>Our entire company, united under one goal.</strong> Every dollar moves our delivery truck from Vancouver to Ottawa, and family and friends are welcome to chip in too. Let’s get there together.</p>
+    <a class="draw-banner" id="drawBanner" href="#raffle" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.2a2.8 2.8 0 0 0 0 5.6V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.2a2.8 2.8 0 0 0 0-5.6z"/><path fill="none" stroke="#ffc21a" stroke-width="1.6" stroke-dasharray="2 2" d="M15 6v12"/></svg><span id="drawNotice"></span><span class="arrow" aria-hidden="true">→</span></a>
     <p class="meals-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8.5" fill="#ffc21a"/><circle cx="12" cy="13" r="5" fill="#fff3cc"/></svg><span id="mealsLine">Every $1 = 2 meals through Food Banks Canada.</span></p>
     <div class="actions">
       <span data-link="donateUrl" data-text="Donate here" data-cls="gold" data-soon="Donation link coming soon"></span>
@@ -826,6 +836,8 @@ if(isLink(DRIVE.donateUrl)){
     clearTimeout(t);t=setTimeout(()=>{txt.textContent=label;btn.classList.remove("done");status.textContent="";},4000);
   });
 })();
+
+if(String(DRIVE.drawNotice||"").trim()){$("drawNotice").textContent=DRIVE.drawNotice;$("drawBanner").hidden=false;}
 
 ["goalText","goalText2","statGoal"].forEach(id=>$(id).textContent=fmt(goal));
 $("perPerson").textContent=fmt(people?goal/people:0);
