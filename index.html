@@ -43,10 +43,11 @@ const DRIVE = {
   // "prize" makes a stop a raffle draw: the prize in dollars (no $ sign).
   // "winner": after a draw, the winner's name and office, e.g. "Sam Smith, Timmins office".
   // This page is public: only use a full name once the winner says it's OK.
+  // "drawOn" (optional): the draw date, shown on the winner card once that stop is unlocked.
   milestones: [
     { stop: "Vancouver",  at: 0,   reward: "Starting line" },
-    { stop: "Timmins",    at: 20,  reward: "Raffle draw", prize: 50, winner: "" },
-    { stop: "North Bay",  at: 40,  reward: "Raffle draw", prize: 100, winner: "" },
+    { stop: "Timmins",    at: 20,  reward: "Raffle draw", prize: 50, winner: "Nicholas Couffin, Woodbridge office" },
+    { stop: "North Bay",  at: 40,  reward: "Raffle draw", prize: 100, winner: "", drawOn: "Monday, Dec 14" },
     { stop: "Woodbridge", at: 60,  reward: "Raffle draw", prize: 150, winner: "" },
     { stop: "Toronto",    at: 80,  reward: "Raffle draw", prize: 175, winner: "" },
     { stop: "Ottawa",     at: 100, reward: "Grand prize raffle draw", prize: 200, winner: "" }
@@ -988,7 +989,7 @@ if(drawnList.length){
   const last=drawnList[drawnList.length-1],w=winnerOf(last),nxt=draws.find(d=>!winnerOf(d));
   $("wcName").textContent=w.name;
   $("wcSub").textContent=fmt(last.prize)+" gift card"+(w.where?"\n"+w.where:"");
-  if(nxt){$("wcNext").textContent=fmt(nxt.prize);$("wcNextAt").textContent=nxt.reached?"gift card, drawing soon!":`gift card at ${fmt(nxt.target)}`;}
+  if(nxt){$("wcNext").textContent=fmt(nxt.prize);$("wcNextAt").textContent=nxt.reached?(nxt.drawOn?`gift card, drawn ${nxt.drawOn}`:"gift card, drawing soon!"):`gift card at ${fmt(nxt.target)}`;}
   else $("wcRight").hidden=true;
   $("winCard").hidden=false;$("drawBanner").hidden=true;
 }
