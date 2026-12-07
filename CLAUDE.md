@@ -166,6 +166,7 @@ The site should feel like part of **The Pulse**, Quasar's internal SharePoint hu
 
 - All three links (`donateUrl`, `drawFormUrl`, `photoFormUrl`) are set as of November 2026.
 - Raffle prizes are gift cards (confirmed December 2026). The first draw ($50) is Monday, December 7.
+- Raffle winners: put the name and office in the milestone's `winner` field, e.g. "Sam Smith, Timmins office". Nate chose full names for winners (December 2026), but only with the winner's OK. No photo unless they say yes. This is the one exception to the no-surnames rule.
 - `drawNotice` in the numbers block sets the gold raffle banner at the top of the hero. Update it before each draw, or set it to "" to hide the banner.
 
 ## Planned additions

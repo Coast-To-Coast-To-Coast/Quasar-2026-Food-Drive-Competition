@@ -14,11 +14,11 @@
    Numbers: no dollar signs, no commas (write 3640, not $3,640).
    ===================================================== */
 const DRIVE = {
-  lastUpdated: "Wednesday, December 2",
+  lastUpdated: "Monday, December 7",
 
   // The company total so far, from the donation dashboard
-  raised: 1330,      // dollars raised
-  gifts: 20,       // number of donations (employees, family and friends)
+  raised: 2170,      // dollars raised
+  gifts: 31,       // number of donations (employees, family and friends)
 
   // The company goal in dollars. Keep it a round number: the stops are 20%, 40%... of it.
   goal: 5000,
@@ -31,7 +31,7 @@ const DRIVE = {
   mealsPerDollar: 2,
 
   // Raffle banner at the top of the page. Change the text for each draw, or leave it "" to hide it.
-  drawNotice: "First raffle draw: Monday, December 7, for the $50 gift card",
+  drawNotice: "Next raffle draw: Monday, December 14, for the $100 gift card",
 
   // Links: paste each full link (starting with https://) between the quotes
   donateUrl:    "https://foodbankscanada.akaraisin.com/ui/FBCHolidayGiving2026/p/2c89029455b8478ea77fb97dae695a42",   // the Food Banks Canada donation page
@@ -41,13 +41,15 @@ const DRIVE = {
   // Journey stops. "at" is the % of the company goal. Change the reward text any time.
   // Stops unlock by themselves when the company total reaches them.
   // "prize" makes a stop a raffle draw: the prize in dollars (no $ sign).
+  // "winner": after a draw, the winner's name and office, e.g. "Sam Smith, Timmins office".
+  // This page is public: only use a full name once the winner says it's OK.
   milestones: [
     { stop: "Vancouver",  at: 0,   reward: "Starting line" },
-    { stop: "Timmins",    at: 20,  reward: "Raffle draw", prize: 50 },
-    { stop: "North Bay",  at: 40,  reward: "Raffle draw", prize: 100 },
-    { stop: "Woodbridge", at: 60,  reward: "Raffle draw", prize: 150 },
-    { stop: "Toronto",    at: 80,  reward: "Raffle draw", prize: 175 },
-    { stop: "Ottawa",     at: 100, reward: "Grand prize raffle draw", prize: 200 }
+    { stop: "Timmins",    at: 20,  reward: "Raffle draw", prize: 50, winner: "" },
+    { stop: "North Bay",  at: 40,  reward: "Raffle draw", prize: 100, winner: "" },
+    { stop: "Woodbridge", at: 60,  reward: "Raffle draw", prize: 150, winner: "" },
+    { stop: "Toronto",    at: 80,  reward: "Raffle draw", prize: 175, winner: "" },
+    { stop: "Ottawa",     at: 100, reward: "Grand prize raffle draw", prize: 200, winner: "" }
   ]
 };
 /* ===== END OF NUMBERS BLOCK ===== */
@@ -139,6 +141,28 @@ section{padding:4.5rem 0}
 .meals-line svg{width:1.3em;height:1.3em;flex:none}
 .draw-banner{display:flex;align-items:center;gap:.6rem;width:fit-content;max-width:100%;margin:0 0 1.75rem;padding:.6rem 1.1rem;border-radius:14px;background:var(--gold);color:var(--navy);font-weight:800;font-size:1.05rem;line-height:1.3;text-decoration:none;box-shadow:0 6px 18px rgba(8,22,58,.25)}
 .draw-banner[hidden]{display:none}
+.win-card{position:relative;display:flex;align-items:stretch;width:fit-content;max-width:100%;margin:.25rem 0 1.9rem;border-radius:18px;background:var(--gold);color:var(--navy);text-decoration:none;overflow:hidden;box-shadow:0 12px 28px rgba(8,22,58,.35);transform:rotate(-1.5deg);transition:transform .2s ease;animation:wc-pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.win-card[hidden]{display:none}
+.win-card:hover{transform:rotate(0) scale(1.02)}
+.win-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(circle 4px at 8% 18%,#fff 98%,transparent),radial-gradient(circle 3px at 14% 92%,var(--blue) 98%,transparent),
+  radial-gradient(circle 5px at 40% 6%,#e0457b 98%,transparent),radial-gradient(circle 3px at 50% 95%,#fff 98%,transparent),
+  radial-gradient(circle 4px at 60% 6%,var(--blue) 98%,transparent),radial-gradient(circle 3px at 90% 14%,#e0457b 98%,transparent),
+  radial-gradient(circle 4px at 96% 82%,#fff 98%,transparent),radial-gradient(circle 3px at 3% 60%,rgba(255,255,255,.8) 98%,transparent)}
+.wc-left,.wc-right{position:relative;display:flex;flex-direction:column;justify-content:center;padding:1.1rem 1.6rem}
+.wc-badge{position:relative;display:grid;place-items:center;padding:0 0 0 1.4rem}
+.wc-badge svg{width:64px;height:64px;padding:10px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 4px rgba(255,255,255,.6);animation:wc-wiggle 2.4s ease-in-out 1s infinite}
+.wc-left{padding-left:1rem}
+@keyframes wc-wiggle{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-12deg)}90%{transform:rotate(10deg)}95%{transform:rotate(-6deg)}}
+.wc-right{align-items:center;text-align:center;background:rgba(255,255,255,.55);border-left:3px dashed rgba(16,32,74,.35)}
+.wc-right[hidden]{display:none}
+.wc-kicker{font-size:.72rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.wc-name{font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;max-width:15ch;overflow-wrap:anywhere}
+.wc-sub{font-size:.9rem;font-weight:700;opacity:.85;white-space:pre-line;line-height:1.3}
+.wc-prize{font-size:2.4rem;font-weight:800;line-height:1.05;color:var(--blue)}
+@keyframes wc-pop{from{opacity:0;transform:rotate(-6deg) scale(.7)}to{opacity:1;transform:rotate(-1.5deg) scale(1)}}
+@media (max-width:640px){.wc-left,.wc-right{padding:.85rem .9rem}.wc-badge{display:none}.wc-name{font-size:1.6rem}.wc-prize{font-size:1.6rem}.wc-sub{font-size:.8rem}}
+@media (prefers-reduced-motion:reduce){.win-card,.wc-badge svg{animation:none;transition:none}}
 .draw-banner svg{width:1.6em;height:1.6em;flex:none}
 .draw-banner .arrow{transition:transform .2s ease}
 .draw-banner:hover .arrow{transform:translateX(3px)}
@@ -414,6 +438,7 @@ h3.sub{font-size:1.35rem;margin:0 0 1rem;color:var(--num)}
 .t-bot{display:flex;flex-direction:column;align-items:center;gap:.1rem;border-top:2px dashed #e5ae00;padding:.8rem .6rem 1rem;font-size:.82rem;color:#4a5468;line-height:1.25}
 .t-bot b{font-size:1.25rem;color:var(--navy);font-weight:800}
 .t-bot small{font-size:.75rem}
+.ticket.won .t-winner b{color:var(--gold);font-size:1.05rem;line-height:1.2;overflow-wrap:anywhere}
 .ticket.next .t-tag{background:var(--blue);color:#fff}
 .ticket.won{background:var(--navy);color:#fff}
 .ticket.won .t-no{color:var(--gold)}
@@ -492,6 +517,11 @@ h3.sub{font-size:1.35rem;margin:0 0 1rem;color:var(--num)}
     <h1>Holiday Food Drive 2026</h1>
     <p><strong>Our entire company, united under one goal.</strong> Every dollar moves our delivery truck from Vancouver to Ottawa, and family and friends are welcome to chip in too. Let’s get there together.</p>
     <a class="draw-banner" id="drawBanner" href="#raffle" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.2a2.8 2.8 0 0 0 0 5.6V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.2a2.8 2.8 0 0 0 0-5.6z"/><path fill="none" stroke="#ffc21a" stroke-width="1.6" stroke-dasharray="2 2" d="M15 6v12"/></svg><span id="drawNotice"></span><span class="arrow" aria-hidden="true">→</span></a>
+    <a class="win-card" id="winCard" href="#raffle" hidden>
+      <span class="wc-badge" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="20" width="34" height="22" rx="3" fill="#ffc21a"/><rect x="4" y="13" width="40" height="9" rx="2.5" fill="#ffd451"/><rect x="21" y="13" width="6" height="29" fill="#e0457b"/><path d="M24 13c-3-7-12-8-12-3s7 3 12 3zm0 0c3-7 12-8 12-3s-7 3-12 3z" fill="none" stroke="#e0457b" stroke-width="3" stroke-linejoin="round"/></svg></span>
+      <span class="wc-left"><span class="wc-kicker">🎉 We have a winner!</span><span class="wc-name" id="wcName"></span><span class="wc-sub" id="wcSub"></span></span>
+      <span class="wc-right" id="wcRight"><span class="wc-kicker">Next draw</span><span class="wc-prize" id="wcNext"></span><span class="wc-sub" id="wcNextAt"></span></span>
+    </a>
     <p class="meals-line"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8.5" fill="#ffc21a"/><circle cx="12" cy="13" r="5" fill="#fff3cc"/></svg><span id="mealsLine">Every $1 = 2 meals through Food Banks Canada.</span></p>
     <div class="actions">
       <span data-link="donateUrl" data-text="Donate here" data-cls="gold" data-soon="Donation link coming soon"></span>
@@ -943,11 +973,25 @@ $("raffleIntro").textContent=draws.length
   :"Raffle details coming soon.";
 $("tickets").innerHTML=draws.map((d,i)=>{
   const grand=i===draws.length-1&&draws.length>1, st=d.reached?"won":(d===nextDraw?"next":"");
-  const tag=d.reached?"Unlocked!":(d===nextDraw?"Next up":"Coming up");
+  const won=String(d.winner||"").trim(), wName=won.split(",")[0].trim(), wWhere=won.slice(wName.length).replace(/^\s*,\s*/,"");
+  const tag=won?"Drawn":d.reached?"Unlocked!":(d===nextDraw?"Next up":"Coming up");
   return `<li class="ticket${grand?" grand":""}${st?" "+st:""}" style="--i:${i}">
     <span class="t-top"><span class="t-no">${grand?"Grand prize":"Draw "+(i+1)}</span><span class="t-prize">${fmt(d.prize)}</span><span class="t-tag">${tag}</span></span>
-    <span class="t-bot">Drawn when we raise<b>${fmt(d.target)}</b><small>${esc(d.stop)} stop</small></span></li>`;
+    ${won
+      ?`<span class="t-bot t-winner">Won by<b>${esc(wName)} 🎉</b>${wWhere?`<small>${esc(wWhere)}</small>`:""}</span>`
+      :`<span class="t-bot">Drawn when we raise<b>${fmt(d.target)}</b><small>${esc(d.stop)} stop</small></span>`}</li>`;
 }).join("");
+// Winner card at the top: the latest draw with a winner, and the next draw
+const winnerOf=d=>{const w=String(d.winner||"").trim(),n=w.split(",")[0].trim();return w?{name:n,where:w.slice(n.length).replace(/^\s*,\s*/,"")}:null;};
+const drawnList=draws.filter(winnerOf);
+if(drawnList.length){
+  const last=drawnList[drawnList.length-1],w=winnerOf(last),nxt=draws.find(d=>!winnerOf(d));
+  $("wcName").textContent=w.name;
+  $("wcSub").textContent=fmt(last.prize)+" gift card"+(w.where?"\n"+w.where:"");
+  if(nxt){$("wcNext").textContent=fmt(nxt.prize);$("wcNextAt").textContent=nxt.reached?"gift card, drawing soon!":`gift card at ${fmt(nxt.target)}`;}
+  else $("wcRight").hidden=true;
+  $("winCard").hidden=false;$("drawBanner").hidden=true;
+}
 if(draws.length)$("faqDraw").textContent=`There are ${draws.length} draws, one at each stop on the road trip, and the prizes grow as we go (${list(draws.map(d=>fmt(d.prize)))}). Each draw picks one winner from everyone who has entered so far. You can enter by telling us you donated, by sharing a sweater photo, or both: one entry per person for each way to enter.`;
 
 // Food Banks Canada links: open in a new tab, with an external-link icon
