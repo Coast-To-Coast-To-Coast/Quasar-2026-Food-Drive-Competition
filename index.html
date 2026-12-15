@@ -47,7 +47,7 @@ const DRIVE = {
   milestones: [
     { stop: "Vancouver",  at: 0,   reward: "Starting line" },
     { stop: "Timmins",    at: 20,  reward: "Raffle draw", prize: 50, winner: "Nicholas Couffin, Woodbridge office" },
-    { stop: "North Bay",  at: 40,  reward: "Raffle draw", prize: 100, winner: "", drawOn: "Monday, Dec 14" },
+    { stop: "North Bay",  at: 40,  reward: "Raffle draw", prize: 100, winner: "Luigi De Rose, Woodbridge office" },
     { stop: "Woodbridge", at: 60,  reward: "Raffle draw", prize: 150, winner: "" },
     { stop: "Toronto",    at: 80,  reward: "Raffle draw", prize: 175, winner: "" },
     { stop: "Ottawa",     at: 100, reward: "Grand prize raffle draw", prize: 200, winner: "" }
@@ -214,6 +214,9 @@ section{padding:4.5rem 0}
 .stop.reached .reward em{color:#b07c00}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stop.reached .reward em{color:var(--gold)}}
 :root[data-theme="dark"] .stop.reached .reward em{color:var(--gold)}
+.stop-win{margin-top:.45rem;padding:.3rem .7rem;border-radius:12px;background:var(--gold);color:var(--navy);font-size:.78rem;font-weight:700;line-height:1.3;display:flex;flex-direction:column;align-items:inherit}
+.stop-win b{font-size:.95rem;font-weight:800}
+.stop-win small{font-size:.72rem;font-weight:600;opacity:.85}
 .confetti{position:absolute;left:50%;top:50%;width:0;height:0}
 .confetti i{position:absolute;width:8px;height:12px;border-radius:2px;background:var(--c);animation:burst 1.6s cubic-bezier(.2,.7,.4,1) forwards}
 @keyframes burst{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
@@ -892,7 +895,7 @@ stopsEl.innerHTML=stops.map((s,i)=>`
     <div class="stop-text">
       <b>${esc(s.stop)}</b><small>${esc(s.label)}</small>
       <span class="at">${s.at===0?"Start":`${fmt(s.target)} <span>· ${s.at}%</span>`}</span>
-      <span class="reward">${s.at>0&&s.reached?"<em>Unlocked!</em>":""}${num(s.prize)>0?`${fmt(s.prize)} ${esc(s.reward.toLowerCase())}`:esc(s.reward)}</span>
+      <span class="reward">${s.at>0&&s.reached?"<em>Unlocked!</em>":""}${num(s.prize)>0?`${fmt(s.prize)} ${esc(s.reward.toLowerCase())}`:esc(s.reward)}</span>${(()=>{const w=String(s.winner||"").trim(),n=w.split(",")[0].trim(),o=w.slice(n.length).replace(/^\s*,\s*/,"");return w?`<span class="stop-win">🎉 Won by <b>${esc(n)}</b>${o?`<small>${esc(o)}</small>`:""}</span>`:"";})()}
     </div>
   </li>`).join("");
 const stopEls=[...stopsEl.children], route=$("route"), road=$("road"), roadFill=$("roadFill"), truck=$("truck");
