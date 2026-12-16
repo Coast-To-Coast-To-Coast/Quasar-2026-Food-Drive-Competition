@@ -14,11 +14,11 @@
    Numbers: no dollar signs, no commas (write 3640, not $3,640).
    ===================================================== */
 const DRIVE = {
-  lastUpdated: "Wednesday, December 9",
+  lastUpdated: "Wednesday, December 16",
 
   // The company total so far, from the donation dashboard
-  raised: 2680,      // dollars raised
-  gifts: 42,       // number of donations (employees, family and friends)
+  raised: 3255,      // dollars raised
+  gifts: 53,       // number of donations (employees, family and friends)
 
   // The company goal in dollars. Keep it a round number: the stops are 20%, 40%... of it.
   goal: 5000,
@@ -876,7 +876,7 @@ if(String(DRIVE.drawNotice||"").trim()){$("drawNotice").textContent=DRIVE.drawNo
 ["goalText","goalText2","statGoal"].forEach(id=>$(id).textContent=fmt(goal));
 $("perPerson").textContent=fmt(people?goal/people:0);
 const ly=num(DRIVE.lastYearRaised);
-if(ly>0)$("lastYear").textContent=` Last year we raised about ${fmt(ly)} together, so let’s go further this time.`; else $("lastYear").remove();
+if(ly>0)$("lastYear").textContent=raised>ly?` Last year we raised about ${fmt(ly)} together, and we’ve already beaten it! 🎉`:` Last year we raised about ${fmt(ly)} together, so let’s go further this time.`; else $("lastYear").remove();
 $("updated").textContent=raised>0?"Updated "+DRIVE.lastUpdated:"First update Friday, December 4";
 $("truckTag").textContent=`${fmt(raised)} raised, ${mealsWord(raised*MPD)}`;
 $("mealsLine").textContent=`Every $1 = ${mealsWord(MPD)} through Food Banks Canada.`;
